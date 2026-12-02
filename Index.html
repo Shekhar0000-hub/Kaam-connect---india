@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaam Connect India</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f5f2;color:#222}
+header{background:#075e36;color:white;text-align:center;padding:22px}
+main{max-width:650px;margin:auto;padding:12px}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 7px #ddd}
+h2{color:#075e36}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{width:100%;padding:13px;background:#087b43;color:white;border:0;border-radius:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cat{background:#e5f4e9;padding:14px 5px;text-align:center;border-radius:8px}
+.job{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}
+small{color:#666}
+footer{text-align:center;background:#075e36;color:white;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🇮🇳 Kaam Connect India</h1>
+<p>काम और कामगार को जोड़ने वाला भारत का मंच</p>
+</header>
+<main>
+<div class="card">
+<h2>स्वागत है!</h2>
+<p>अपनी जरूरत का काम पोस्ट करें या अपने लिए काम खोजें।</p>
+</div>
+
+<div class="card">
+<h2>काम की श्रेणियाँ</h2>
+<div class="grid">
+<div class="cat">🚗 ड्राइवर</div>
+<div class="cat">🌾 खेती-मजदूरी</div>
+<div class="cat">📦 डिलीवरी</div>
+<div class="cat">🔧 रिपेयरिंग</div>
+<div class="cat">🏠 घरेलू काम</div>
+<div class="cat">🏗️ निर्माण</div>
+<div class="cat">📚 ट्यूशन</div>
+<div class="cat">🏪 दुकान / नौकरी</div>
+<div class="cat">🚚 ट्रांसपोर्ट</div>
+<div class="cat">🛒 खरीदें / बेचें / किराया</div>
+<div class="cat">अन्य जरूरत</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📝 काम पोस्ट करें</h2>
+<form id="jobForm">
+<input id="name" placeholder="आपका नाम" required>
+<select id="category" required>
+<option value="">काम चुनें</option>
+<option>ड्राइवर</option>
+<option>खेती-मजदूरी</option>
+<option>डिलीवरी</option>
+<option>रिपेयरिंग</option>
+<option>घरेलू काम</option>
+<option>निर्माण</option>
+<option>ट्यूशन</option>
+<option>दुकान / नौकरी</option>
+<option>ट्रांसपोर्ट</option>
+<option>खरीदें / बेचें / किराया</option>
+<option>अन्य जरूरत</option>
+</select>
+<input id="location" placeholder="गाँव / शहर / जिला" required>
+<textarea id="details" placeholder="काम की पूरी जानकारी" required></textarea>
+<input id="budget" placeholder="भुगतान / बजट ₹">
+<input id="date" type="date">
+<button type="submit">काम पोस्ट करें</button>
+</form>
+</div>
+
+<div class="card">
+<h2>🔎 उपलब्ध काम</h2>
+<div id="jobs">अभी कोई काम पोस्ट नहीं हुआ है।</div>
+</div>
+
+<div class="card">
+<h2>👷 कामगारों के नियम</h2>
+<p>• बुकिंग स्वीकार करने के लिए न्यूनतम वॉलेट बैलेंस ₹50।</p>
+<p>• सफल काम पर निश्चित कमीशन ₹20।</p>
+<p>• ग्राहक और कामगार दोनों की पुष्टि के बाद ही काम पूरा माना जाएगा।</p>
+<p><small>वास्तविक वॉलेट, भुगतान और बुकिंग सर्वर जुड़ने के बाद चालू होंगे।</small></p>
+</div>
+
+<div class="card">
+<h2>🔐 पहचान सत्यापन</h2>
+<p>ग्राहक और कामगार का मोबाइल OTP, फोटो और आधार सत्यापन अधिकृत सेवा से जोड़ा जाएगा। अभी यह सुविधा सक्रिय नहीं है।</p>
+<p>किसी का मोबाइल नंबर बिना अनुमति सार्वजनिक नहीं होगा।</p>
+</div>
+</main>
+<footer>
+<b>Kaam Connect India 🇮🇳</b>
+<p>काम मिलेगा, रोजगार बढ़ेगा।</p>
+<small>© 2026</small>
+</footer>
+
+<script>
+const form=document.getElementById("jobForm");
+const jobs=document.getElementById("jobs");
+
+function displayJobs(){
+const list=JSON.parse(localStorage.getItem("kci_jobs")||"[]");
+jobs.innerHTML="";
+if(!list.length){
+jobs.textContent="अभी कोई काम पोस्ट नहीं हुआ है।";
+return;
+}
+list.forEach(j=>{
+const div=document.createElement("div");
+div.className="job";
+const title=document.createElement("b");
+title.textContent=j.category;
+const detail=document.createElement("p");
+detail.textContent=j.details;
+const place=document.createElement("small");
+place.textContent="स्थान: "+j.location+" | बजट: "+j.budget;
+div.append(title,detail,place);
+jobs.append(div);
+});
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const list=JSON.parse(localStorage.getItem("kci_jobs")||"[]");
+list.unshift({
+name:document.getElementById("name").value,
+category:document.getElementById("category").value,
+location:document.getElementById("location").value,
+details:document.getElementById("details").value,
+budget:document.getElementById("budget").value
+});
+localStorage.setItem("kci_jobs",JSON.stringify(list));
+form.reset();
+displayJobs();
+alert("आपका काम इस मोबाइल में डेमो के रूप में सेव हो गया है।");
+});
+displayJobs();
+</script>
+</body>
+</html>
