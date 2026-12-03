@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaam Connect India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f2;color:#222;font-family:Arial}
+header{background:#075e36;color:white;text-align:center;padding:20px}
+main{max-width:700px;margin:auto;padding:12px}
+.card{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 7px #ddd}
+h2{color:#075e36;font-size:20px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{background:#087b43;color:white;border:0;border-radius:8px;padding:12px;width:100%;margin:5px 0;font-size:15px}
+.secondary{background:#e5f2e9;color:#075e36}
+.job{border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0}
+small{color:#666}
+.money{font-size:25px;color:#087b43;font-weight:bold}
+footer{text-align:center;padding:20px;background:#075e36;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>🇮🇳 Kaam Connect India</h1>
+<p>हर काम, हर व्यक्ति, पूरे भारत में</p>
+</header>
+<main>
+
+<div class="card">
+<h2>आप कौन हैं?</h2>
+<select id="role" onchange="render()">
+<option value="customer">मुझे कामगार चाहिए (ग्राहक)</option>
+<option value="worker">मुझे काम चाहिए (कामगार)</option>
+</select>
+</div>
+
+<div class="card" id="wallet">
+<h2>कामगार वॉलेट</h2>
+<div class="money" id="balance">₹50</div>
+<p>बकाया कमीशन: <b id="due">₹0</b></p>
+<p><small>डेमो रिचार्ज: वास्तविक भुगतान अभी जुड़ा नहीं है।</small></p>
+<input id="recharge" type="number" min="50" placeholder="रिचार्ज रकम (कम से कम ₹50)">
+<button onclick="addMoney()">डेमो रिचार्ज करें</button>
+</div>
+
+<div class="card" id="post">
+<h2>📝 काम पोस्ट करें</h2>
+<input id="title" placeholder="काम का नाम" required>
+<select id="category">
+<option>ड्राइवर</option>
+<option>खेती और मजदूरी</option>
+<option>डिलीवरी / कुरियर</option>
+<option>डक्टिंग / AC</option>
+<option>वेल्डिंग</option>
+<option>गेट फैब्रिकेशन</option>
+<option>लेजर कटिंग</option>
+<option>इलेक्ट्रिशियन</option>
+<option>प्लंबर</option>
+<option>बढ़ई / फर्नीचर</option>
+<option>निर्माण / राजमिस्त्री</option>
+<option>पेंटिंग / टाइल्स</option>
+<option>मशीन / CNC</option>
+<option>मोबाइल / कंप्यूटर</option>
+<option>CCTV / सोलर</option>
+<option>घरेलू काम</option>
+<option>ट्यूशन / शिक्षा</option>
+<option>दुकान / सेल्स</option>
+<option>फैक्ट्री / पैकिंग</option>
+<option>कुक / कैटरिंग</option>
+<option>सिलाई / ब्यूटी</option>
+<option>खरीदें / बेचें / किराया</option>
+<option>अन्य काम</option>
+</select>
+<input id="place" placeholder="गाँव / शहर / जिला / राज्य">
+<input id="amount" type="number" min="1" placeholder="काम की कुल कीमत ₹">
+<textarea id="description" placeholder="काम की पूरी जानकारी"></textarea>
+<button onclick="postJob()">काम पोस्ट करें</button>
+</div>
+
+<div class="card">
+<h2>🔎 उपलब्ध काम</h2>
+<div id="jobs"></div>
+</div>
+
+<div class="card">
+<h2>💰 कमीशन नियम</h2>
+<p>ग्राहक कमीशन: 0%</p>
+<p>कामगार कमीशन: 10%</p>
+<p>न्यूनतम कमीशन: ₹10</p>
+<p>अधिकतम कमीशन: ₹1,000</p>
+<p>अलग बुकिंग चार्ज: ₹0</p>
+<p>डील कन्फर्म होते ही कमीशन दर्ज होगा।</p>
+</div>
+
+<div class="card">
+<h2>🔐 सुरक्षा</h2>
+<p>डील कन्फर्म होने से पहले मोबाइल नंबर सार्वजनिक नहीं होगा।</p>
+<p>OTP, अधिकृत पहचान सत्यापन, वास्तविक वॉलेट और भुगतान प्रणाली अगले चरण में जोड़ी जाएगी।</p>
+</div>
+</main>
+<footer>
+<b>Kaam Connect India 🇮🇳</b>
+<p>काम मिलेगा, रोजगार बढ़ेगा।</p>
+</footer>
+
+<script>
+let data=JSON.parse(localStorage.getItem("kci_demo")||'{"jobs":[],"balance":50,"due":0}');
+function save(){localStorage.setItem("kci_demo",JSON.stringify(data));}
+function commission(amount){
+return Math.min(1000,Math.max(10,Math.round(amount*.10)));
+}
+function addMoney(){
+let n=Number(document.getElementById("recharge").value);
+if(n<50){alert("कम से कम ₹50 डालें");return;}
+let repay=Math.min(n,data.due);
+data.due-=repay;
+data.balance+=n-repay;
+save();render();
+alert("डेमो वॉलेट अपडेट हुआ। बकाया पहले चुकाया गया।");
+}
+function postJob(){
+let title=document.getElementById("title").value.trim();
+let place=document.getElementById("place").value.trim();
+let amount=Number(document.getElementById("amount").value);
+let description=document.getElementById("description").value.trim();
+if(!title||!place||amount<=0||!description){
+alert("सभी जरूरी जानकारी भरें");return;
+}
+data.jobs.unshift({
+id:Date.now(),title,
+category:document.getElementById("category").value,
+place,amount,description,status:"खुला"
+});
+save();render();
+document.getElementById("title").value="";
+document.getElementById("place").value="";
+document.getElementById("amount").value="";
+document.getElementById("description").value="";
+alert("काम डेमो में पोस्ट हो गया।");
+}
+function accept(id){
+if(data.due>0){
+alert("पहले अपना बकाया कमीशन चुकाएँ।");return;
+}
+let j=data.jobs.find(x=>x.id===id);
+if(!j||j.status!=="खुला")return;
+j.status="कामगार ने अनुरोध किया";
+save();render();
+}
+function confirmDeal(id){
+let j=data.jobs.find(x=>x.id===id);
+if(!j||j.status!=="कामगार ने अनुरोध किया")return;
+let fee=commission(j.amount);
+let paid=Math.min(fee,data.balance);
+data.balance-=paid;
+data.due+=fee-paid;
+j.status="डील कन्फर्म";
+j.fee=fee;
+save();render();
+alert("डील कन्फर्म। कमीशन ₹"+fee+" दर्ज हुआ। अभी कटे ₹"+paid+"। बकाया ₹"+(fee-paid)+"।");
+}
+function render(){
+document.getElementById("balance").textContent="₹"+data.balance;
+document.getElementById("due").textContent="₹"+data.due;
+let role=document.getElementById("role").value;
+document.getElementById("wallet").style.display=role==="worker"?"block":"none";
+document.getElementById("post").style.display=role==="customer"?"block":"none";
+let box=document.getElementById("jobs");
+box.innerHTML="";
+if(!data.jobs.length){box.textContent="अभी कोई काम पोस्ट नहीं हुआ।";return;}
+data.jobs.forEach(j=>{
+let div=document.createElement("div");
+div.className="job";
+let title=document.createElement("b");
+title.textContent=j.title+" — "+j.category;
+let info=document.createElement("p");
+info.textContent="स्थान: "+j.place+" | कीमत: ₹"+j.amount;
+let desc=document.createElement("p");
+desc.textContent=j.description;
+let status=document.createElement("p");
+status.textContent="स्थिति: "+j.status;
+div.append(title,info,desc,status);
+if(role==="worker"&&j.status==="खुला"){
+let b=document.createElement("button");
+b.textContent="काम स्वीकार करने का अनुरोध";
+b.onclick=()=>accept(j.id);
+div.append(b);
+}
+if(role==="customer"&&j.status==="कामगार ने अनुरोध किया"){
+let b=document.createElement("button");
+b.textContent="डील कन्फर्म करें";
+b.onclick=()=>confirmDeal(j.id);
+div.append(b);
+}
+if(j.fee){
+let f=document.createElement("small");
+f.textContent="दर्ज कमीशन: ₹"+j.fee;
+div.append(f);
+}
+box.append(div);
+});
+}
+render();
+</script>
+</body>
+</html>
