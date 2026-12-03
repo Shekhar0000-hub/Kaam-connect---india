@@ -3,6 +3,341 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaam Connect India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#182337}
+header{background:#123b70;color:white;text-align:center;padding:24px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+main{max-width:650px;margin:15px auto;padding:0 12px}
+.card{background:white;padding:17px;margin:13px 0;border-radius:12px;box-shadow:0 2px 9px #0001}
+h2{font-size:19px;color:#123b70;margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+button{background:#1264b5;color:white;border:0;border-radius:7px;padding:12px 15px;font-size:15px;font-weight:bold;margin:4px 2px;cursor:pointer}
+.secondary{background:#526477}
+.hidden{display:none}
+.job{border:1px solid #dce3ed;padding:12px;border-radius:9px;margin:10px 0}
+.tag{background:#e8f2ff;color:#14518d;padding:5px 9px;border-radius:20px;font-size:12px}
+small{color:#667085}
+footer{text-align:center;padding:20px;color:#667085}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Kaam Connect India</h1>
+<p>काम ढूँढें • कामगार पाएँ • आगे बढ़ें</p>
+</header>
+
+<main>
+<section class="card">
+<h2>स्वागत है!</h2>
+<p>आप किस रूप में जुड़ना चाहते हैं?</p>
+<button onclick="show('customer')">मैं ग्राहक हूँ</button>
+<button onclick="show('worker')">मैं कामगार हूँ</button>
+<button class="secondary" onclick="show('jobs')">उपलब्ध काम देखें</button>
+</section>
+
+<section class="card hidden" id="customer">
+<h2>ग्राहक रजिस्ट्रेशन</h2>
+<input id="cname" placeholder="पूरा नाम">
+<input id="cphone" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+<input id="clocation" placeholder="गाँव / शहर / जिला">
+<button onclick="registerUser('customer')">रजिस्ट्रेशन करें</button>
+</section>
+
+<section class="card hidden" id="worker">
+<h2>कामगार रजिस्ट्रेशन</h2>
+<input id="wname" placeholder="पूरा नाम">
+<input id="wphone" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+<input id="wlocation" placeholder="गाँव / शहर / जिला">
+<select id="wskill">
+<option value="">अपना काम चुनें</option>
+<option>ड्राइवर</option>
+<option>डिलीवरी / कुरियर</option>
+<option>कृषि / खेती</option>
+<option>मजदूर</option>
+<option>राजमिस्त्री</option>
+<option>इलेक्ट्रिशियन</option>
+<option>प्लंबर</option>
+<option>वेल्डिंग</option>
+<option>डक्टिंग / AC</option>
+<option>गेट / लेजर कटिंग</option>
+<option>बढ़ई / फर्नीचर</option>
+<option>पेंटिंग</option>
+<option>टाइल्स / मार्बल</option>
+<option>मैकेनिक</option>
+<option>कंप्यूटर / IT</option>
+<option>CCTV / नेटवर्क</option>
+<option>सफाई / घरेलू काम</option>
+<option>ट्यूशन</option>
+<option>दुकान / सेल्स</option>
+<option>फैक्ट्री / पैकिंग</option>
+<option>खाना / कैटरिंग</option>
+<option>सिलाई</option>
+<option>अन्य</option>
+</select>
+<input id="wexperience" placeholder="काम का अनुभव">
+<button onclick="registerUser('worker')">रजिस्ट्रेशन करें</button>
+</section>
+
+<section class="card hidden" id="profile">
+<h2>मेरी प्रोफाइल</h2>
+<div id="profiledata"></div>
+<button class="secondary" onclick="logout()">लॉगआउट</button>
+</section>
+
+<section class="card hidden" id="post">
+<h2>नया काम पोस्ट करें</h2>
+<input id="jtitle" placeholder="काम का नाम">
+<select id="jcategory">
+<option>ड्राइवर</option><option>डिलीवरी / कुरियर</option>
+<option>कृषि / खेती</option><option>मजदूरी</option>
+<option>निर्माण</option><option>इलेक्ट्रिशियन</option>
+<option>प्लंबर</option><option>वेल्डिंग</option>
+<option>डक्टिंग / AC</option><option>गेट / लेजर कटिंग</option>
+<option>बढ़ई</option><option>पेंटिंग</option>
+<option>टाइल्स / मार्बल</option><option>मैकेनिक</option>
+<option>कंप्यूटर / IT</option><option>CCTV / नेटवर्क</option>
+<option>सफाई</option><option>ट्यूशन</option>
+<option>दुकान / सेल्स</option><option>फैक्ट्री / पैकिंग</option>
+<option>कैटरिंग</option><option>सिलाई</option>
+<option>खरीदना / बेचना / किराया</option><option>अन्य</option>
+</select>
+<textarea id="jdetails" placeholder="काम की पूरी जानकारी"></textarea>
+<input id="jlocation" placeholder="काम की जगह">
+<input id="jpay" type="number" placeholder="कुल भुगतान रुपये में">
+<button onclick="postJob()">काम पोस्ट करें</button>
+</section>
+
+<section class="card hidden" id="wallet">
+<h2>कामगार वॉलेट (डेमो)</h2>
+<p>बैलेंस: ₹<b id="balance">0</b></p>
+<p>बकाया कमीशन: ₹<b id="debt">0</b></p>
+<p>कमीशन: 10%, न्यूनतम ₹10, अधिकतम ₹1,000।</p>
+<input id="recharge" type="number" placeholder="रिचार्ज राशि">
+<button onclick="addMoney()">डेमो रिचार्ज</button>
+<small>यह वास्तविक भुगतान नहीं है।</small>
+</section>
+
+<section class="card hidden" id="jobs">
+<h2>उपलब्ध काम</h2>
+<div id="joblist"></div>
+</section>
+
+<section class="card">
+<h2>Kaam Connect India के नियम</h2>
+<p>ग्राहक से कोई कमीशन नहीं लिया जाएगा।</p>
+<p>कामगार से डील की पुष्टि पर 10% कमीशन का हिसाब बनेगा।</p>
+<p>न्यूनतम कमीशन ₹10 और अधिकतम ₹1,000 होगा।</p>
+<p>बकाया कमीशन होने पर अगली बुकिंग लेने पर रोक रहेगी।</p>
+</section>
+</main>
+
+<footer>Kaam Connect India © 2026</footer>
+
+<script>
+let users=JSON.parse(localStorage.getItem('kci_users')||'[]');
+let jobs=JSON.parse(localStorage.getItem('kci_jobs')||'[]');
+let current=JSON.parse(localStorage.getItem('kci_current')||'null');
+let balance=Number(localStorage.getItem('kci_balance')||0);
+let debt=Number(localStorage.getItem('kci_debt')||0);
+
+function save(){
+ localStorage.setItem('kci_users',JSON.stringify(users));
+ localStorage.setItem('kci_jobs',JSON.stringify(jobs));
+ localStorage.setItem('kci_current',JSON.stringify(current));
+ localStorage.setItem('kci_balance',balance);
+ localStorage.setItem('kci_debt',debt);
+}
+
+function hideAll(){
+ ['customer','worker','profile','post','wallet','jobs'].forEach(id=>{
+ document.getElementById(id).classList.add('hidden');
+ });
+}
+
+function show(id){
+ hideAll();
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='jobs')renderJobs();
+ if(id==='profile')renderProfile();
+ if(id==='wallet')renderWallet();
+}
+
+function registerUser(role){
+ let prefix=role==='customer'?'c':'w';
+ let name=document.getElementById(prefix+'name').value.trim();
+ let phone=document.getElementById(prefix+'phone').value.trim();
+ let location=document.getElementById(prefix+'location').value.trim();
+ let skill=role==='worker'?document.getElementById('wskill').value:'';
+ let experience=role==='worker'?document.getElementById('wexperience').value.trim():'';
+
+ if(!name||!/^[6-9]\d{9}$/.test(phone)||!location||(role==='worker'&&!skill)){
+  alert('कृपया सभी जरूरी जानकारी सही भरें।');
+  return;
+ }
+ if(users.some(u=>u.phone===phone)){
+  alert('यह मोबाइल नंबर पहले से रजिस्टर है।');
+  return;
+ }
+ current={name,phone,location,role,skill,experience};
+ users.push(current);
+ save();
+ alert('डेमो रजिस्ट्रेशन सफल हुआ!');
+ show('profile');
+}
+
+function safe(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function renderProfile(){
+ if(!current)return;
+ document.getElementById('profiledata').innerHTML=
+ '<p><b>नाम:</b> '+safe(current.name)+'</p>'+
+ '<p><b>मोबाइल:</b> '+safe(current.phone)+'</p>'+
+ '<p><b>स्थान:</b> '+safe(current.location)+'</p>'+
+ '<p><b>प्रकार:</b> '+(current.role==='worker'?'कामगार':'ग्राहक')+'</p>'+
+ (current.skill?'<p><b>कौशल:</b> '+safe(current.skill)+'</p>':'')+
+ (current.experience?'<p><b>अनुभव:</b> '+safe(current.experience)+'</p>':'');
+ document.getElementById('post').classList.toggle('hidden',current.role!=='customer');
+ document.getElementById('wallet').classList.toggle('hidden',current.role!=='worker');
+}
+
+function logout(){
+ current=null;
+ save();
+ hideAll();
+ alert('लॉगआउट हो गया।');
+}
+
+function postJob(){
+ if(!current||current.role!=='customer'){
+  alert('पहले ग्राहक रजिस्ट्रेशन करें।');return;
+ }
+ let title=document.getElementById('jtitle').value.trim();
+ let category=document.getElementById('jcategory').value;
+ let details=document.getElementById('jdetails').value.trim();
+ let location=document.getElementById('jlocation').value.trim();
+ let pay=Number(document.getElementById('jpay').value);
+
+ if(!title||!details||!location||pay<=0){
+  alert('कृपया काम की सभी जानकारी भरें।');return;
+ }
+ jobs.unshift({
+  id:Date.now(),title,category,details,location,pay,
+  customerPhone:current.phone,
+  customerName:current.name,
+  applicants:[],worker:null,status:'open'
+ });
+ save();
+ ['jtitle','jdetails','jlocation','jpay'].forEach(id=>{
+  document.getElementById(id).value='';
+ });
+ alert('काम पोस्ट हो गया!');
+ show('jobs');
+}
+
+function renderJobs(){
+ let box=document.getElementById('joblist');
+ if(!jobs.length){
+  box.innerHTML='अभी कोई काम पोस्ट नहीं हुआ है।';
+  return;
+ }
+ box.innerHTML=jobs.map(j=>{
+  let action='';
+  if(current&&current.role==='worker'&&j.status==='open'){
+   let applied=j.applicants.some(a=>a.phone===current.phone);
+   action=applied?'<p>आप आवेदन कर चुके हैं।</p>':
+   '<button onclick="applyJob('+j.id+')">काम के लिए आवेदन करें</button>';
+  }
+  if(current&&current.role==='customer'&&j.customerPhone===current.phone&&j.status==='open'){
+   action+='<p>आवेदन: '+j.applicants.length+'</p>'+
+   j.applicants.map((a,i)=>
+   '<button onclick="confirmWorker('+j.id+','+i+')">'+safe(a.name)+' को चुनें</button>'
+   ).join('');
+  }
+  return '<div class="job"><span class="tag">'+safe(j.category)+'</span>'+
+  '<h3>'+safe(j.title)+'</h3><p>'+safe(j.details)+'</p>'+
+  '<p>स्थान: '+safe(j.location)+'</p>'+
+  '<p>भुगतान: ₹'+j.pay+'</p>'+
+  '<p>स्थिति: '+(j.status==='open'?'खुला':j.status==='confirmed'?'बुकिंग पक्की':'पूरा')+'</p>'+
+  action+'</div>';
+ }).join('');
+}
+
+function applyJob(id){
+ if(!current||current.role!=='worker'){
+  alert('पहले कामगार रजिस्ट्रेशन करें।');return;
+ }
+ if(debt>0){
+  alert('पहले बकाया कमीशन चुकाएँ।');return;
+ }
+ let job=jobs.find(j=>j.id===id);
+ if(job&&job.status==='open'&&!job.applicants.some(a=>a.phone===current.phone)){
+  job.applicants.push({
+   name:current.name,phone:current.phone,skill:current.skill
+  });
+  save();
+  renderJobs();
+  alert('आपका आवेदन भेज दिया गया।');
+ }
+}
+
+function confirmWorker(id,index){
+ let job=jobs.find(j=>j.id===id);
+ if(!job||!job.applicants[index]||job.status!=='open')return;
+ let commission=Math.min(1000,Math.max(10,Math.round(job.pay*.10)));
+ if(!confirm('इस डील पर कमीशन ₹'+commission+' होगा। पुष्टि करें?'))return;
+
+ let paid=Math.min(balance,commission);
+ balance-=paid;
+ debt+=commission-paid;
+ job.worker=job.applicants[index].name;
+ job.status='confirmed';
+ job.applicants=[];
+ save();
+ alert('डेमो में डील की पुष्टि और कमीशन का हिसाब दर्ज हुआ।');
+ renderJobs();
+}
+
+function renderWallet(){
+ document.getElementById('balance').textContent=balance;
+ document.getElementById('debt').textContent=debt;
+}
+
+function addMoney(){
+ let amount=Number(document.getElementById('recharge').value);
+ if(amount<=0){
+  alert('सही राशि डालें।');return;
+ }
+ let paid=Math.min(amount,debt);
+ debt-=paid;
+ balance+=amount-paid;
+ document.getElementById('recharge').value='';
+ save();
+ renderWallet();
+ alert('डेमो वॉलेट अपडेट हुआ।');
+}
+
+if(current){
+ show('profile');
+}else{
+ show('jobs');
+}
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaam Connect India</title>
 <style>
